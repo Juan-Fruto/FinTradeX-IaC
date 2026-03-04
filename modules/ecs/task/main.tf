@@ -15,9 +15,9 @@ resource "aws_iam_role" "task_execution_role" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Action = "sts:AssumeRole"
+      Action    = "sts:AssumeRole"
       Principal = { Service = "ecs-tasks.amazonaws.com" }
-      Effect = "Allow"
+      Effect    = "Allow"
     }]
   })
 }
@@ -47,9 +47,9 @@ resource "aws_iam_role" "task_role" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Action = "sts:AssumeRole"
+      Action    = "sts:AssumeRole"
       Principal = { Service = "ecs-tasks.amazonaws.com" }
-      Effect = "Allow"
+      Effect    = "Allow"
     }]
   })
 }
@@ -86,11 +86,11 @@ module "user_task_definition" {
 
   source = "DataDog/ecs-datadog/aws//modules/ecs_fargate"
 
-  family       = "user-service"
+  family                   = "user-service"
   requires_compatibilities = ["FARGATE"]
-  network_mode = "awsvpc"
-  cpu          = 256
-  memory       = 512
+  network_mode             = "awsvpc"
+  cpu                      = 256
+  memory                   = 512
   execution_role = {
     arn = aws_iam_role.task_execution_role.arn
   }
@@ -136,14 +136,14 @@ module "user_task_definition" {
   dd_log_collection = {
     enabled = true
     fluentbit_config = {
-      api_key                          = var.datadog_api_key
+      api_key = var.datadog_api_key
 
       is_log_router_essential          = true
       is_log_router_dependency_enabled = true
 
       log_driver_configuration = {
         host_endpoint = "http-intake.logs.${var.datadog_uri}"
-        tls = true
+        tls           = true
       }
     }
   }

@@ -13,7 +13,7 @@ provider "aws" {
 
 data "env" "default" {
   description = "Environment name (e.g., dev, staging, prod)"
-  value = "prod"
+  value       = "prod"
 }
 
 variable "ecr_uri" {
@@ -26,7 +26,7 @@ module "security" {
 }
 
 module "rds_fin_trade_x_db" {
-  source                = "./modules/rds_fin_trade_x_db"
+  source                 = "./modules/rds_fin_trade_x_db"
   vpc_security_group_ids = [module.security.rds_sg_id]
 }
 
@@ -39,6 +39,6 @@ module "fargate_user" {
   rds_db_name           = module.rds_fin_trade_x_db.rds_db_name
   rds_master_secret_arn = module.rds_fin_trade_x_db.rds_master_secret_arn
 
-  env                   = data.env
-  ecr_uri               = var.ecr_uri
+  env     = data.env
+  ecr_uri = var.ecr_uri
 }
